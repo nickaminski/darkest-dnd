@@ -1,26 +1,32 @@
-const PATH = require('path');
+const PATH = require("node:path");
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 
 module.exports = {
-    entry: './src/main.ts',
+    entry: './client/src/main.ts',
     module: {
         rules: [
             { test: /\.css$/i, use: ['style-loader', 'css-loader'] },
             { test: /\.(png|jpe?g|gif|svg)$/i, type: "asset/resource" },
-            { test: /\.ts$/, use: 'ts-loader', include: [PATH.resolve(__dirname, 'src')] }
+            { 
+                test: /\.ts$/,
+                use: { 
+                    loader: 'ts-loader', 
+                    options: { configFile: 'tsconfig.json' }
+                },
+                exclude: /node_modules/ 
+            }
         ]
     },
     resolve: {
         extensions: ['.ts', '.js']
     },
     output: {
-        filename: 'bundle.js',
-        path: PATH.resolve(__dirname, 'dist'),
-        assetModuleFilename: 'images/[hash][ext][query]',
+        path: PATH.resolve(__dirname, "dist"),
+        filename: "[name].[contenthash:8].js",
         clean: true,
-        publicPath: '/' // important for routing to work correctly
+        publicPath: "/"
     },
-    plugins: [new HtmlWebpackPlugin({ template: './src/index.html' })],
+    plugins: [new HtmlWebpackPlugin({ template: './client/index.html' })],
     devServer: { 
         static: PATH.resolve(__dirname, 'dist'),
         historyApiFallback: true,  // serve the index.hmtl when 404

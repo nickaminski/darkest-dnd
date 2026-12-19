@@ -12,7 +12,7 @@ export class MapConfig {
 
     static load(config: MapConfig): Promise<MapConfig> {
         return new Promise((resolve, reject) => {
-            let path = `src/assets/maps/${config.mapName}`;
+            let path = `server/src/assets/maps/${config.mapName}`;
 
             fs.createReadStream(path)
                 .pipe(new PNG())

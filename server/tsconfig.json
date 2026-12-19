@@ -1,8 +1,14 @@
 {
+    "extends": "../tsconfig.base.json",
     "compilerOptions": {
-        "target": "ESNext",
-        "module": "ESNext",
+        "module": "esnext",
         "moduleResolution": "bundler",
-        "esModuleInterop": true
-    }
+        "rootDir": "..",
+        "outDir": "./dist",
+        "types": ["node"]
+    },
+    "include": [
+        "src/**/*.ts",
+        "../shared/**/*.ts"
+    ]
 }

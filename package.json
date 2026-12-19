@@ -1,0 +1,39 @@
+{
+    "name": "darkest-dnd",
+    "version": "1.0.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "concurrently -k \"npm:dev:server\" \"npm:dev:client\"",
+        "dev:server": "tsx watch server/src/server.ts",
+        "dev:client": "webpack serve --config client/webpack.config.cjs --mode development",
+        "build": "npm run build:server && npm run build:client",
+        "build:server": "tsc -p server/tsconfig.json",
+        "build:client": "webpack --config client/webpack.config.cjs --mode production",
+        "start:server": "node server/dist/server/src/server.js"
+    },
+    "devDependencies": {
+        "@types/pngjs": "^6.0.5",
+        "concurrently": "^10.1.0",
+        "bufferutil": "^4.1.0",
+        "nodemon": "^3.1.14",
+        "ts-loader": "^9.6.2",
+        "ts-node": "^10.9.2",
+        "typescript": "^6.0.3",
+        "tsx": "^4.23.15",
+        "utf-8-validate": "^6.0.6",
+        "css-loader": "^7.1.4",
+        "html-webpack-plugin": "^5.6.7",
+        "style-loader": "^4.0.0",
+        "webpack": "^5.108.4",
+        "webpack-cli": "^7.2.1",
+        "webpack-dev-server": "^6.0.0"
+    },
+    "dependencies": {
+        "dotenv": "^17.4.2",
+        "pngjs": "^7.0.0",
+        "socket.io": "^4.8.3",
+        "rxjs": "^7.8.1",
+        "socket.io-client": "^4.8.3"
+    }
+}
